@@ -1,0 +1,4 @@
+model,MAE h=1,RMSE h=1,MAE h=7,RMSE h=7,MAE overall,RMSE overall
+Naive,12.7,21.9,39.2,58.6,28.0,44.7
+SES,12.7,21.9,39.2,58.6,28.0,44.7
+AR(11) on change,13.5,22.0,39.2,57.5,28.5,44.1

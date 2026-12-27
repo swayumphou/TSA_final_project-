@@ -23,5 +23,5 @@ Add a row only after the work is done.
 |---|---|---|
 | | | |
 
-## Next steps after A3.1
-- Build the baseline and one additional taught model by 25 December 2026.
+## Next steps after A3.2
+- A3.3 (due 30 December 2026): refine validation, try ARIMA/SARIMA if taught, check a smaller AR model, report errors by season, then evaluate once on the test period.

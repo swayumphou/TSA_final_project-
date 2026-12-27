@@ -51,8 +51,19 @@ Result: 1,095 daily values. Multiply by 24 to get MWh per day.
 | Hourly variation | Values are constant within each day, except Kamchay on some days in 2016 |
 | Maximum values | Higher in 2016 for five of six dams, e.g. Kirirom III from 11.9 to 18.0 MW |
 
+## Processed file
+Notebook 02 creates `data/processed/daily_hydro.csv` (1,096 rows, one per calendar day):
+
+| Column | Meaning |
+|---|---|
+| date | Calendar date |
+| hydro_mw | Daily average of the six-dam total (MW); empty for 29 Feb 2016 |
+| imputed | True only for 29 Feb 2016 |
+| hydro_mw_filled | `hydro_mw` with 29 Feb 2016 filled by linear interpolation, for model input only |
+| split | train, validation or test |
+
 ## Planned treatment
-- **29 February 2016:** report as absent and do not invent a value. Notebook 01 keeps it as a missing value (NaN) in the daily series; it is not filled, and it will not be scored in validation.
+- **29 February 2016:** report as absent and do not invent a value. Notebook 01 keeps it as a missing value. Notebook 02 fills it by linear interpolation for model input only, flags it in the `imputed` column, and it is never used as a forecast origin or scored.
 - **Zeros and high values:** keep them and report them.
 - **2016 maximums:** note as a possible change in method or settings.
 
