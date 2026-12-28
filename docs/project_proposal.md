@@ -83,7 +83,8 @@ This gives 1,232 predictions for each model, of which 1,225 are scored.
 ## 5. Tentative models
 - **Baseline:** naive forecast (the latest observed value is used for all 7 days).
 - **Additional taught model:** AR on the daily changes, because the original series is not shown to be stationary but the changes are. We test 1 and 5 past changes, written ARIMA(1,1,0) and ARIMA(5,1,0).
-- **SES:** considered but not used. On our training data it gives the same forecast as naive (alpha = 1).
+- **More past changes:** we also test 11, written AR(11), because AIC prefers it when up to 14 are allowed.
+- **SES:** tested, but it gives the same forecast as naive (alpha = 1).
 - **Later, if justified:** other ARIMA or SARIMA models.
 
 Models will be compared using MAE and RMSE, both in MW, on the same forecast dates and horizons.

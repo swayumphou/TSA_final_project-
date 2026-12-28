@@ -46,14 +46,16 @@ Hydropower rises strongly in the wet season and can change suddenly. Recent days
 | Model | MAE (MW) | RMSE (MW) |
 |---|---:|---:|
 | Naive baseline | 27.94 | 44.56 |
+| SES (alpha = 1) | 27.94 | 44.56 |
 | ARIMA(1,1,0) | 28.27 | 45.11 |
 | ARIMA(5,1,0) | 27.95 | 43.92 |
+| AR(11) on daily changes | 28.35 | 43.97 |
 
-The two ARIMA models are AR models on the daily changes, with 1 and 5 past changes. The differences are too small to matter in practice: ARIMA(5,1,0) has the same MAE as naive and a slightly lower RMSE. For all models the error grows from about 13 MW one day ahead to about 39 MW seven days ahead. These are validation results, not final test results.
+All models are scored on the same 1,225 predictions. The last three are all AR models on the daily changes, with 1, 5 and 11 past changes. The differences are too small to matter in practice: SES is the same as naive, and ARIMA(5,1,0) has the same MAE as naive and a slightly lower RMSE. For all models the error grows from about 13 MW one day ahead to about 39 MW seven days ahead. These are validation results, not final test results.
 
 ![Naive forecast and actual hydropower, validation period](results/figures/03_naive_validation.png)
 
-![Error by days ahead for each model, validation period](results/figures/04_model_comparison.png)
+![Error by days ahead for naive, ARIMA(1,1,0) and ARIMA(5,1,0), validation period](results/figures/04_model_comparison.png)
 
 ## Documents
 - [Project proposal](docs/project_proposal.md)
@@ -63,15 +65,16 @@ The two ARIMA models are AR models on the daily changes, with 1 and 5 past chang
 - [Notebook 02: data preparation](notebooks/project/02_data_preparation.ipynb)
 - [Notebook 03: naive baseline](notebooks/project/03_baseline_forecasting.ipynb)
 - [Notebook 04: AR model on daily changes](notebooks/project/04_model_implementation.ipynb)
+- [Notebook 04b: SES and AR(11)](notebooks/project/04b_ses_and_ar_models.ipynb), with shared code in [src/forecasting.py](src/forecasting.py)
 - [Notebook 05: validation and model choice](notebooks/project/05_model_evaluation.ipynb) (in progress; the test period has not been used yet)
 - [Checkpoint checklist](docs/checkpoint_checklist.md)
 
 ## How to run
 1. `pip install -r requirements.txt`
 2. Get the raw data by following [data/README.md](data/README.md).
-3. Open the notebooks from the `notebooks/project/` folder and run them in numerical order.
+3. Open the notebooks from the `notebooks/project/` folder and run them in numerical order (04b after 04).
 
-Notebook 02 creates the file that notebooks 03 and 04 need, and notebook 04 also reads the results of notebook 03. The notebooks were run with Python 3.14.
+Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b. The notebooks were run with Python 3.14.
 
 ## Reference
 Chowdhury, A.F.M.K., Kern, J., Dang, T.D. and Galelli, S. (2020). PowNet: A Network-Constrained Unit Commitment/Economic Dispatch Model for Large-Scale Power Systems Analysis. *Journal of Open Research Software*, 8(1), 5. https://doi.org/10.5334/jors.302
@@ -80,4 +83,4 @@ Chowdhury, A.F.M.K., Kern, J., Dang, T.D. and Galelli, S. (2020). PowNet: A Netw
 The setup, checklist, rubric, resource and presentation guides in `docs/`, and `results/README.md`, come from the lecturer's Project Scaffold v9.
 
 ## AI assistance
-Claude (Anthropic) was used to help understand the dataset, check data quality, draft the documentation, suggest the evaluation protocol, and write and run the code and interpretation in notebooks 01 to 05. 
+Claude (Anthropic) was used to help understand the dataset, check data quality, draft the documentation, suggest the evaluation protocol, and write and run the code and interpretation in notebooks 01 to 05 (including 04b) and `src/forecasting.py`. It also helped to join the two versions of notebooks 02 to 04 on 28 December 2026. 

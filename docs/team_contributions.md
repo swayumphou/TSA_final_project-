@@ -22,14 +22,18 @@ Add a row only after the work is done.
 | 2026-12-20 | Cheat Kimly | Quality checks | Notebook 01, sections 2-3 | [c2fa457](https://github.com/swayumphou/TSA_final_project-/commit/c2fa457) |
 | 2026-12-20 | Chen Fouchea | Plots and interpretation | Notebook 01, sections 5-7, `results/figures/` | [c2fa457](https://github.com/swayumphou/TSA_final_project-/commit/c2fa457) |
 | 2026-12-20 | Pheout Visot | Project proposal and final review | `docs/project_proposal.md` | [c2fa457](https://github.com/swayumphou/TSA_final_project-/commit/c2fa457) |
+| 2026-12-27 | Chen Fouchea | Naive baseline, SES and AR(11) models, shared evaluation code | First version of notebooks 02-04 (SES and AR(11) are now in notebook 04b), `src/forecasting.py` | [cbba0ca](https://github.com/swayumphou/TSA_final_project-/commit/cbba0ca) |
+| 2026-12-28 | Nguon Nuongswayumphou | Data preparation, naive baseline, ARIMA models, validation and documents | Notebooks 02-05, `README.md`, `docs/` | [eaed1e9](https://github.com/swayumphou/TSA_final_project-/commit/eaed1e9) |
 
 The 20 December work was uploaded together in one commit from Chen Fouchea's account.
+
+Notebooks 02 to 04 were built twice, once by each of the two members above, and were joined on 28 December. On the same forecast days, both versions gave the same naive results.
 
 ## Agreed decisions
 | Date | Decision | Agreed by |
 |---|---|---|
 | 2026-12-20 | Topic and target: forecast Cambodia's total daily available hydropower (MW) using PowNet data | All members |
 
-## Next steps after A3.1
+## Next steps
 - Ask the lecturer to review the topic again. Its status is Revise, and our response is in the [project proposal](project_proposal.md).
-- Build the baseline and one additional taught model by 25 December 2026.
+- A3.3 (due 30 December 2026): agree on the final model, commit that decision, then use the test period once.
