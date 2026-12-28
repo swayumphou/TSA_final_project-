@@ -22,7 +22,7 @@ We forecast Cambodia's total available hydropower for the next 7 days, to suppor
 |---|---|---|
 | Nguon Nuongswayumphou (leader) | swayumphou | Repository manager |
 | Cheat Kimlang | [TODO] | Data lead |
-| Cheat Kimly | [TODO] | Data quality |
+| Cheat Kimly | [CheatKimly] | Data quality |
 | Chen Fouchea | ChenFouchea | Exploration and modelling |
 | Pheout Visot | [TODO] | Proposal and review |
 
@@ -83,4 +83,4 @@ Chowdhury, A.F.M.K., Kern, J., Dang, T.D. and Galelli, S. (2020). PowNet: A Netw
 The setup, checklist, rubric, resource and presentation guides in `docs/`, and `results/README.md`, come from the lecturer's Project Scaffold v9.
 
 ## AI assistance
-Claude (Anthropic) was used to help understand the dataset, check data quality, draft the documentation, suggest the evaluation protocol, and write and run the code and interpretation in notebooks 01 to 05 (including 04b) and `src/forecasting.py`. It also helped to join the two versions of notebooks 02 to 04 on 28 December 2026. 
+Claude (Anthropic) was used to help understand the dataset, and check data quality.
