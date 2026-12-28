@@ -9,6 +9,7 @@
 | DOI | 10.5281/zenodo.4688309 |
 | Licence | MIT (reuse and sharing allowed with the licence notice) |
 | Access date | 2026-12-20 |
+| Coverage | 2014-01-01 to 2016-12-31, hourly, 26,280 rows |
 
 ## How the values were produced
 The values are **simulated, not metered**. According to Chowdhury et al. (2020), reservoir inflow was estimated from gridded rainfall, a reservoir mass balance gave water release and level, and the hydropower equation converted these into available power. The daily results were then converted to hourly values.
@@ -55,6 +56,21 @@ Result: 1,095 daily values. Multiply by 24 to get MWh per day.
 - **29 February 2016:** report as absent and do not invent a value. Notebook 01 keeps it as a missing value (NaN) in the daily series; it is not filled, and it will not be scored in validation.
 - **Zeros and high values:** keep them and report them.
 - **2016 maximums:** note as a possible change in method or settings.
+
+## Suitability
+- **Target and horizon:** `hydro_mw`, total available hydropower in MW (daily average), forecast 7 days ahead.
+- **History:** three years of daily values. This is more than the one year the project guide suggests for daily data, and enough for separate training, validation and test periods.
+- **Seasonal cycles:** three yearly cycles, with two in training. This is too few to estimate a reliable yearly pattern.
+- **Reserved test dates:** 2016-07-01 to 2016-12-31. All split dates are in the [project proposal](../docs/project_proposal.md).
+
+## Prepared file
+Notebook 02 creates `processed/train_validation.csv` from the raw files. It holds training and validation only, so the test period is not in it.
+
+| Column | Meaning |
+|---|---|
+| date | Calendar day, 2014-01-01 to 2016-06-30 |
+| hydro_mw | Total available hydropower, MW (daily average). Empty on 2016-02-29 |
+| period | `training` or `validation` |
 
 ## Retrieval steps
 1. Download `PowNet-master.zip` from the Zenodo page.

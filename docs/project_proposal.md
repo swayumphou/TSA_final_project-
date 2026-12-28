@@ -1,6 +1,21 @@
 # Project Proposal (A3.1)
 
-**Topic approval status:** [TODO: Pending / Revise / Approved]
+| Field | Detail |
+|---|---|
+| Group | 08 |
+| Team leader | Nguon Nuongswayumphou |
+| Members | Nguon Nuongswayumphou, Cheat Kimlang, Cheat Kimly, Chen Fouchea, Pheout Visot |
+| Project title | Hydroelectric Energy Forecasting: Daily Available Hydropower in Cambodia |
+| Category | Energy |
+| Repository | https://github.com/swayumphou/TSA_final_project- |
+| **Topic approval status** | **Revise** (class registration sheet, checked 2026-12-27) |
+
+### Response to the lecturer's feedback
+| Feedback | Response |
+|---|---|
+| Clarify whether you are forecasting hydroelectric generation or electricity demand | We forecast the **supply side, not demand**: the hydropower that six dams have available each day. The values are simulated, so they are not metered generation. |
+| Confirm the dataset source, target variable and unit | Source: PowNet v1.3, https://zenodo.org/records/4688309. Target: `hydro_mw`, the total available hydropower of the six dams. Unit: MW (daily average). |
+| Complete the GitHub repository, intended decision and alternative dataset fields | All three fields are filled in on the registration sheet (checked 2026-12-27). |
 
 ## 1. Forecasting question
 What will Cambodia's total available hydropower be on each of the next 7 days?
@@ -26,6 +41,17 @@ The forecast is actionable if it arrives before the weekly plan is set and its e
 - **History:** 1,095 daily values, enough for a 7-day horizon with separate training, validation and test periods.
 - **Seasonality:** only three annual cycles, and two in training. This is weak evidence for estimating yearly seasonality.
 - **Why daily:** the source files are hourly, but nearly all values are one daily value repeated 24 times. Treating them as hourly would overstate the amount of information.
+- **Quality checks:** no duplicate timestamps, missing values or negative values. One day, 29 February 2016, is absent and is not filled.
+
+### Initial findings (training data only)
+![Daily available hydropower, training period](../results/figures/01_training_time_plot.png)
+
+- **Level:** the average is 257 MW, ranging from 49 to 571 MW.
+- **Seasons:** hydropower is lowest around March to May and highest from June to September, apart from a sharp drop in October of both years.
+- **Dependence:** autocorrelation is 0.97 at lag 1 and falls slowly, so recent values are informative and the series does not look stationary. There is no weekly pattern.
+- **Main risk:** sudden changes. The largest one-day rise was 244 MW, while a typical daily change is 7 MW.
+
+The full analysis is in [notebook 01](../notebooks/project/01_data_exploration.ipynb).
 
 ## 4. Planned data split
 | Period | Dates | Days |
@@ -36,12 +62,29 @@ The forecast is actionable if it arrives before the weekly plan is set and its e
 
 The split is chronological. Exploration for modelling uses training data only, and the test period is kept for the final evaluation.
 
+- **Why these dates:** training covers two full years, so it includes two dry and two wet seasons. Validation and test each hold about 25 separate 7-day periods.
+- **Why not a random split:** it would let the models learn from days after the ones they predict, which is impossible in real use.
+- **Weakness:** validation covers January to June and test covers July to December, so validation does not include the peak of the wet season.
+
+### Evaluation protocol
+Every model is tested with the same rules:
+
+| Rule | Our choice |
+|---|---|
+| When we forecast | Every day from 2015-12-31 to 2016-06-23 (176 forecasts), each for the next 7 days |
+| What the model may use | Only values up to the day the forecast is made |
+| How we score | MAE and RMSE in MW, over all 7 days together |
+| 29 February 2016 | Not scored, because it has no data |
+
+This gives 1,232 predictions for each model, of which 1,225 are scored.
+
 **Disclosure:** 2016 data was examined in a preliminary look at the dataset, before this split was set. Those results will not be used to choose models.
 
 ## 5. Tentative models
 - **Baseline:** naive forecast (the latest observed value is used for all 7 days).
-- **Additional taught model:** SES or AR, chosen after checking stationarity on the training data.
-- **Later, if justified:** ARIMA or SARIMA.
+- **Additional taught model:** AR on the daily changes, because the original series is not shown to be stationary but the changes are. We test 1 and 5 past changes, written ARIMA(1,1,0) and ARIMA(5,1,0).
+- **SES:** considered but not used. On our training data it gives the same forecast as naive (alpha = 1).
+- **Later, if justified:** other ARIMA or SARIMA models.
 
 Models will be compared using MAE and RMSE, both in MW, on the same forecast dates and horizons.
 
