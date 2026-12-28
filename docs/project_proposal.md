@@ -8,14 +8,21 @@
 | Project title | Hydroelectric Energy Forecasting: Daily Available Hydropower in Cambodia |
 | Category | Energy |
 | Repository | https://github.com/swayumphou/TSA_final_project- |
-| **Topic approval status** | **Revise** (class registration sheet, checked 2026-12-27) |
+| **Topic approval status** | **Revise** (class registration sheet, checked 2026-12-28) |
 
 ### Response to the lecturer's feedback
+Feedback on the registration sheet, checked 2026-12-28:
+
 | Feedback | Response |
 |---|---|
-| Clarify whether you are forecasting hydroelectric generation or electricity demand | We forecast the **supply side, not demand**: the hydropower that six dams have available each day. The values are simulated, so they are not metered generation. |
-| Confirm the dataset source, target variable and unit | Source: PowNet v1.3, https://zenodo.org/records/4688309. Target: `hydro_mw`, the total available hydropower of the six dams. Unit: MW (daily average). |
-| Complete the GitHub repository, intended decision and alternative dataset fields | All three fields are filled in on the registration sheet (checked 2026-12-27). |
+| Provide the exact dataset file | Three files from PowNet v1.3 (https://zenodo.org/records/4688309): `data_camb_hydro_2014.csv`, `data_camb_hydro_2015.csv` and `data_camb_hydro_2016.csv`. Unchanged copies are in `data/raw/`. |
+| Verify `hydro_mw` and its unit | We calculate `hydro_mw`: the sum of the six dam columns for each hour, averaged by day. The unit is MW (daily average). |
+| Location | Six dams in Cambodia: Kamchay, Kirirom I, Kirirom III, L.R. Chrum, Stung Atay and Stung Tatay. |
+| Time coverage and observation count | 2014-01-01 to 2016-12-31: 26,280 hourly rows, which give 1,095 daily values. 29 February 2016 is absent. |
+| Actual hydro generation versus capacity or simulated output | **Simulated output.** The values are the power that the PowNet authors calculated from rainfall and reservoir models. They are not metered generation and not installed capacity. |
+| Align the grid-planning decision with the 7-day target | Each day, the operator arranges coal generation and imports for the next 7 days. Our forecast gives one value for each of those same 7 days and can be updated every day. |
+
+An earlier comment asked whether we forecast generation or demand. We forecast the **supply side, not demand**.
 
 ## 1. Forecasting question
 What will Cambodia's total available hydropower be on each of the next 7 days?
@@ -34,7 +41,7 @@ Available hydropower changes strongly between the dry and wet seasons. In the Po
 - **Low forecast:** arrange more coal generation or imports.
 - **High forecast:** reduce planned coal generation and imports.
 
-The forecast is actionable if it arrives before the weekly plan is set and its error is small compared with the generation being planned.
+The forecast is actionable if it arrives before the plan for those 7 days is set and its error is small compared with the generation being planned.
 
 ## 3. Data suitability
 - **Source:** PowNet v1.3 (MIT licence). See [data/README.md](../data/README.md).

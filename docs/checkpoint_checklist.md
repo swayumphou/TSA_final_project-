@@ -19,14 +19,14 @@ Complete project notebooks 02–04.
 - [x] Naive or seasonal naive baseline appropriate to horizon
 - [x] At least one additional previously learned model (e.g. SES, AR or MA), justified
 - [x] Comparable preliminary validation predictions, MAE/RMSE and plot
-- [ ] Runnable notebook and dependency information; meaningful commits and contribution log
+- [x] Runnable notebook and dependency information; meaningful commits and contribution log
 
 Submit the repository link via the lecturer-announced channel; grant lecturer access. Advanced models are not required at this stage.
 
 ## A3.3 — Due 30 Dec (5%)
 Complete project notebook 05.
-- [ ] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
-- [ ] Preprocessing and model selection use training/validation only; no test-based tuning
+- [x] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
+- [x] Preprocessing and model selection use training/validation only; no test-based tuning
 - [ ] Freeze model selection and evaluation protocol before held-out test evaluation; report final test results without repeatedly tuning on them
 - [ ] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
 - [ ] Update team contributions and record checkpoint commit/tag
