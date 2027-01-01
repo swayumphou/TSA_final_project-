@@ -33,7 +33,9 @@ Notebooks 02 to 04 were built twice, once by each of the two members above, and 
 | Date | Decision | Agreed by |
 |---|---|---|
 | 2026-12-20 | Topic and target: forecast Cambodia's total daily available hydropower (MW) using PowNet data | All members |
+| 2027-01-01 | Final model: naive forecast, chosen from the validation results before the test period was opened | All members |
 
 ## Next steps
 - Ask the lecturer to review the topic again. Its status is Revise, and our response is in the [project proposal](project_proposal.md).
-- A3.3 (due 30 December 2026): agree on the final model, commit that decision, then use the test period once.
+- A3.3 (late; it was due 30 December 2026): use the test period once, then write the conclusion.
+- A4 (due 4 January 2027): final forecast, slides and defence practice.

@@ -66,7 +66,7 @@ All models are scored on the same 1,225 predictions. The last three are all AR m
 - [Notebook 03: naive baseline](notebooks/project/03_baseline_forecasting.ipynb)
 - [Notebook 04: AR model on daily changes](notebooks/project/04_model_implementation.ipynb)
 - [Notebook 04b: SES and AR(11)](notebooks/project/04b_ses_and_ar_models.ipynb), with shared code in [src/forecasting.py](src/forecasting.py)
-- [Notebook 05: validation and model choice](notebooks/project/05_model_evaluation.ipynb) (in progress; the test period has not been used yet)
+- [Notebook 05: validation and model choice](notebooks/project/05_model_evaluation.ipynb) (the final model is naive; the test period has not been used yet)
 - [Checkpoint checklist](docs/checkpoint_checklist.md)
 
 ## How to run
