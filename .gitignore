@@ -4,4 +4,6 @@ __pycache__/
 .env
 .env.*
 *.pyc
+.streamlit/secrets.toml
+.claude/
 # Add private or restricted data paths here BEFORE adding files to Git.

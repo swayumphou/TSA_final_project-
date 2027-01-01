@@ -65,6 +65,11 @@ All values are in MW, over forecasts of 1 to 7 days ahead. The last three models
 
 ![Error by days ahead for naive, ARIMA(1,1,0) and ARIMA(5,1,0), validation period](results/figures/04_model_comparison.png)
 
+## Final forecast
+The data ends on 31 December 2016, so we forecast 1 to 7 January 2017. The naive model gives **214.9 MW for each day**. Based on past errors in December and January, the range is about 195 to 236 MW on the first day and 179 to 240 MW on the seventh day. The range is not a guarantee. All values are in [results/forecasts.csv](results/forecasts.csv).
+
+![Forecast for 1 to 7 January 2017](results/figures/06_final_forecast.png)
+
 ## Documents
 - [Project proposal](docs/project_proposal.md)
 - [Data documentation](data/README.md)
@@ -75,6 +80,7 @@ All values are in MW, over forecasts of 1 to 7 days ahead. The last three models
 - [Notebook 04: AR model on daily changes](notebooks/project/04_model_implementation.ipynb)
 - [Notebook 04b: SES and AR(11)](notebooks/project/04b_ses_and_ar_models.ipynb), with shared code in [src/forecasting.py](src/forecasting.py)
 - [Notebook 05: validation, model choice and test](notebooks/project/05_model_evaluation.ipynb)
+- [Notebook 06: final forecast](notebooks/project/06_final_forecast.ipynb)
 - [Checkpoint checklist](docs/checkpoint_checklist.md)
 
 ## How to run
@@ -83,6 +89,18 @@ All values are in MW, over forecasts of 1 to 7 days ahead. The last three models
 3. Open the notebooks from the `notebooks/project/` folder and run them in numerical order (04b after 04).
 
 Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b and the raw data for the test period. The notebooks were run with Python 3.14.
+
+## Streamlit app (optional, in progress)
+The app shows the saved results. It does not train any model. From the main project folder, run:
+
+`streamlit run app/Home.py`
+
+| File | Purpose |
+|---|---|
+| `app/Home.py` | First page |
+| `app/pages/` | One file for each other page: data, model comparison, forecast |
+| `app/data_loader.py` | Reads the files in `data/` and `results/` for all pages |
+| `.streamlit/config.toml` | Colours of the app |
 
 ## Reference
 Chowdhury, A.F.M.K., Kern, J., Dang, T.D. and Galelli, S. (2020). PowNet: A Network-Constrained Unit Commitment/Economic Dispatch Model for Large-Scale Power Systems Analysis. *Journal of Open Research Software*, 8(1), 5. https://doi.org/10.5334/jors.302
