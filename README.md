@@ -32,26 +32,34 @@ We forecast Cambodia's total available hydropower for the next 7 days, to suppor
 - Some dams reach higher maximum values in 2016 than in 2014-2015, so the calculation method or settings may have changed.
 - The data ends in 2016 and does not represent Cambodia's current power system.
 
-## Method so far
+## Method
 1. Add the six dams for each hour, then average by day.
 2. Split by date: training 2014-2015, validation January to June 2016, test July to December 2016.
-3. Explore the training data only. The test period is kept for the final evaluation.
-4. Forecast the next 7 days on every day from 31 December 2015 to 23 June 2016, using only values known on that day. The full rules are in the [project proposal](docs/project_proposal.md).
+3. Explore the training data only. The test period is used once, after the final model is fixed.
+4. Forecast the next 7 days on every day of the validation period, and later the test period, using only values known on that day. The full rules are in the [project proposal](docs/project_proposal.md).
 
 ![Daily available hydropower, training period](results/figures/01_training_time_plot.png)
 
 Hydropower rises strongly in the wet season and can change suddenly. Recent days are informative, and there is no weekly pattern.
 
-## Validation results so far
-| Model | MAE (MW) | RMSE (MW) |
-|---|---:|---:|
-| Naive baseline | 27.94 | 44.56 |
-| SES (alpha = 1) | 27.94 | 44.56 |
-| ARIMA(1,1,0) | 28.27 | 45.11 |
-| ARIMA(5,1,0) | 27.95 | 43.92 |
-| AR(11) on daily changes | 28.35 | 43.97 |
+## Results
+The final model is the **naive forecast**. We chose it from the validation results and fixed the choice before using the test period.
 
-All models are scored on the same 1,225 predictions. The last three are all AR models on the daily changes, with 1, 5 and 11 past changes. The differences are too small to matter in practice: SES is the same as naive, and ARIMA(5,1,0) has the same MAE as naive and a slightly lower RMSE. For all models the error grows from about 13 MW one day ahead to about 39 MW seven days ahead. These are validation results, not final test results.
+| Model | Validation MAE | Test MAE | Validation RMSE | Test RMSE |
+|---|---:|---:|---:|---:|
+| **Naive (final model)** | 27.94 | 60.76 | 44.56 | 101.79 |
+| SES (alpha = 1, same as naive) | 27.94 | - | 44.56 | - |
+| ARIMA(1,1,0) | 28.27 | 59.96 | 45.11 | 101.45 |
+| ARIMA(5,1,0) | 27.95 | 59.16 | 43.92 | 95.65 |
+| AR(11) on daily changes | 28.35 | 60.02 | 43.97 | 93.14 |
+
+All values are in MW, over forecasts of 1 to 7 days ahead. The last three models are AR models on the daily changes, with 1, 5 and 11 past changes.
+
+- **Validation (January to June 2016):** the models were almost equal, so we chose the simplest one.
+- **Test (July to December 2016):** all errors were more than twice as large, because hydropower changed suddenly several times from September to November. Naive was slightly worse than the other three models. We report this and do not change the final model after seeing the test.
+- **Use:** the forecast is useful in steady periods. When hydropower changes suddenly, the operator also needs backup coal or imports: about 1 test prediction in 5 missed by more than 100 MW.
+
+![Naive forecast and actual hydropower, test period](results/figures/05_naive_test.png)
 
 ![Naive forecast and actual hydropower, validation period](results/figures/03_naive_validation.png)
 
@@ -66,7 +74,7 @@ All models are scored on the same 1,225 predictions. The last three are all AR m
 - [Notebook 03: naive baseline](notebooks/project/03_baseline_forecasting.ipynb)
 - [Notebook 04: AR model on daily changes](notebooks/project/04_model_implementation.ipynb)
 - [Notebook 04b: SES and AR(11)](notebooks/project/04b_ses_and_ar_models.ipynb), with shared code in [src/forecasting.py](src/forecasting.py)
-- [Notebook 05: validation and model choice](notebooks/project/05_model_evaluation.ipynb) (the final model is naive; the test period has not been used yet)
+- [Notebook 05: validation, model choice and test](notebooks/project/05_model_evaluation.ipynb)
 - [Checkpoint checklist](docs/checkpoint_checklist.md)
 
 ## How to run
@@ -74,7 +82,7 @@ All models are scored on the same 1,225 predictions. The last three are all AR m
 2. Get the raw data by following [data/README.md](data/README.md).
 3. Open the notebooks from the `notebooks/project/` folder and run them in numerical order (04b after 04).
 
-Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b. The notebooks were run with Python 3.14.
+Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b and the raw data for the test period. The notebooks were run with Python 3.14.
 
 ## Reference
 Chowdhury, A.F.M.K., Kern, J., Dang, T.D. and Galelli, S. (2020). PowNet: A Network-Constrained Unit Commitment/Economic Dispatch Model for Large-Scale Power Systems Analysis. *Journal of Open Research Software*, 8(1), 5. https://doi.org/10.5334/jors.302

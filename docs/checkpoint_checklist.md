@@ -27,8 +27,8 @@ Submit the repository link via the lecturer-announced channel; grant lecturer ac
 Complete project notebook 05.
 - [x] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
 - [x] Preprocessing and model selection use training/validation only; no test-based tuning
-- [ ] Freeze model selection and evaluation protocol before held-out test evaluation; report final test results without repeatedly tuning on them
-- [ ] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
+- [x] Freeze model selection and evaluation protocol before held-out test evaluation; report final test results without repeatedly tuning on them
+- [x] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
 - [ ] Update team contributions and record checkpoint commit/tag
 
 ## A4.1 / A4.2 — Due 4 Jan 2027 (20% + 10%)

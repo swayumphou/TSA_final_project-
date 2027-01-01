@@ -24,6 +24,7 @@ Add a row only after the work is done.
 | 2026-12-20 | Pheout Visot | Project proposal and final review | `docs/project_proposal.md` | [c2fa457](https://github.com/swayumphou/TSA_final_project-/commit/c2fa457) |
 | 2026-12-27 | Chen Fouchea | Naive baseline, SES and AR(11) models, shared evaluation code | First version of notebooks 02-04 (SES and AR(11) are now in notebook 04b), `src/forecasting.py` | [cbba0ca](https://github.com/swayumphou/TSA_final_project-/commit/cbba0ca) |
 | 2026-12-28 | Nguon Nuongswayumphou | Data preparation, naive baseline, ARIMA models, validation and documents | Notebooks 02-05, `README.md`, `docs/` | [eaed1e9](https://github.com/swayumphou/TSA_final_project-/commit/eaed1e9) |
+| 2027-01-01 | Nguon Nuongswayumphou | Record the final model before the test | Notebook 05, section 6 | [9446517](https://github.com/swayumphou/TSA_final_project-/commit/9446517) |
 
 The 20 December work was uploaded together in one commit from Chen Fouchea's account.
 
@@ -37,5 +38,5 @@ Notebooks 02 to 04 were built twice, once by each of the two members above, and 
 
 ## Next steps
 - Ask the lecturer to review the topic again. Its status is Revise, and our response is in the [project proposal](project_proposal.md).
-- A3.3 (late; it was due 30 December 2026): use the test period once, then write the conclusion.
+- Every member reads the test results in notebook 05 and adds their own A3.3 work to the log.
 - A4 (due 4 January 2027): final forecast, slides and defence practice.

@@ -1,0 +1,5 @@
+model,role,horizon_days,validation_mae_mw,validation_rmse_mw,test_mae_mw,test_rmse_mw,validation_period,test_period
+Naive,final model,7,27.94,44.56,60.76,101.79,2016-01-01 to 2016-06-30,2016-07-01 to 2016-12-31
+"ARIMA(1,1,0)",comparison only,7,28.27,45.11,59.96,101.45,2016-01-01 to 2016-06-30,2016-07-01 to 2016-12-31
+"ARIMA(5,1,0)",comparison only,7,27.95,43.92,59.16,95.65,2016-01-01 to 2016-06-30,2016-07-01 to 2016-12-31
+AR(11) on changes,comparison only,7,28.35,43.97,60.02,93.14,2016-01-01 to 2016-06-30,2016-07-01 to 2016-12-31
