@@ -90,15 +90,17 @@ The data ends on 31 December 2016, so we forecast 1 to 7 January 2017. The naive
 
 Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b and the raw data for the test period. The notebooks were run with Python 3.14.
 
-## Streamlit app (optional, in progress)
+## Streamlit app (optional)
 The app shows the saved results. It does not train any model. From the main project folder, run:
 
 `streamlit run app/Home.py`
 
 | File | Purpose |
 |---|---|
-| `app/Home.py` | First page |
-| `app/pages/` | One file for each other page: data, model comparison, forecast |
+| `app/Home.py` | First page: final model, test error, forecast and limits |
+| `app/pages/1_Data.py` | Plot of the data with the training, validation and test periods |
+| `app/pages/2_Model_comparison.py` | Errors of each model, and actual against forecast values in the test period |
+| `app/pages/3_Forecast.py` | Forecast for 1 to 7 January 2017 with its range |
 | `app/data_loader.py` | Reads the files in `data/` and `results/` for all pages |
 | `.streamlit/config.toml` | Colours of the app |
 

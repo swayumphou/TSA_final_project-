@@ -30,7 +30,7 @@ def load_test_predictions():
     return pd.read_csv(RESULTS / "test_predictions.csv", parse_dates=["origin", "target"])
 
 
+@st.cache_data
 def load_forecasts():
-    """Final 7-day forecast, or None until notebook 06 has created it."""
-    file = RESULTS / "forecasts.csv"
-    return pd.read_csv(file) if file.exists() else None
+    """Final forecast for 1 to 7 January 2017 (created by notebook 06)."""
+    return pd.read_csv(RESULTS / "forecasts.csv", parse_dates=["date"])
