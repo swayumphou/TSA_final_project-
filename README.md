@@ -21,7 +21,7 @@ We forecast Cambodia's total available hydropower for the next 7 days, to suppor
 | Member | GitHub username | Role |
 |---|---|---|
 | Nguon Nuongswayumphou (leader) | swayumphou | Repository manager |
-| Cheat Kimlang | [TODO] | Data lead |
+| Cheat Kimlang |cheatkimlang-oss | Data lead |
 | Cheat Kimly | [CheatKimly] | Data quality |
 | Chen Fouchea | ChenFouchea | Exploration and modelling |
 | Pheout Visot | [TODO] | Proposal and review |
