@@ -5,11 +5,11 @@
 ## Roles
 | Member | Role | A3.1 task |
 |---|---|---|
-| Nguon Nuongswayumphou | Repository manager | Set up scaffold, access and README |
-| Cheat Kimlang | Data lead | Data documentation and raw files |
-| Cheat Kimly | Data quality | Quality checks in notebook 01 |
-| Chen Fouchea | Exploration and modelling | Plots and interpretation in notebook 01 |
-| Pheout Visot | Proposal and review | Project proposal and final review |
+| Nguon Nuongswayumphou | Naive baseline | Set up scaffold, access and README |
+| Cheat Kimlang | Data preparation | Data documentation and raw files |
+| Cheat Kimly | Data exploration | Quality checks in notebook 01 |
+| Chen Fouchea | Validation, model choice and test | Plots and interpretation in notebook 01 |
+| Pheout Visot | AR model on daily changes | Project proposal and final review |
 
 ## Contribution log
 Add a row only after the work is done.
@@ -39,4 +39,4 @@ Notebooks 02 to 04 were built twice, once by each of the two members above, and 
 ## Next steps
 - Ask the lecturer to review the topic again. Its status is Revise, and our response is in the [project proposal](project_proposal.md).
 - Every member reads the test results in notebook 05 and adds their own A3.3 work to the log.
-- A4 (due 4 January 2027): final forecast, slides and defence practice.
+- Notebook 06 (final forecast) is complete. Still to do for A4 (due 4 January 2027): slides and defence practice.

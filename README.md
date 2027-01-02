@@ -20,11 +20,11 @@ We forecast Cambodia's total available hydropower for the next 7 days, to suppor
 ## Team
 | Member | GitHub username | Role |
 |---|---|---|
-| Nguon Nuongswayumphou (leader) | swayumphou | Repository manager |
-| Cheat Kimlang | [TODO] | Data lead |
-| Cheat Kimly | [CheatKimly] | Data quality |
-| Chen Fouchea | ChenFouchea | Exploration and modelling |
-| Pheout Visot | [TODO] | Proposal and review |
+| Nguon Nuongswayumphou (leader) | swayumphou | Naive baseline |
+| Cheat Kimlang | kimlang | Data preparation |
+| Cheat Kimly | CheatKimly | Data exploration |
+| Chen Fouchea | ChenFouchea | Validation, model choice and test |
+| Pheout Visot | | AR model on daily changes |
 
 ## Data quality and limitations
 - One day is absent (29 February 2016). It is reported and not filled.
@@ -35,7 +35,7 @@ We forecast Cambodia's total available hydropower for the next 7 days, to suppor
 ## Method
 1. Add the six dams for each hour, then average by day.
 2. Split by date: training 2014-2015, validation January to June 2016, test July to December 2016.
-3. Explore the training data only. The test period is used once, after the final model is fixed.
+3. Explore the training data only. The test period is used once, after the final model is fixed. Some 2016 data was seen in an early look at the dataset, before the split was set. It was not used to choose the model.
 4. Forecast the next 7 days on every day of the validation period, and later the test period, using only values known on that day. The full rules are in the [project proposal](docs/project_proposal.md).
 
 ![Daily available hydropower, training period](results/figures/01_training_time_plot.png)
@@ -56,7 +56,7 @@ The final model is the **naive forecast**. We chose it from the validation resul
 All values are in MW, over forecasts of 1 to 7 days ahead. The last three models are AR models on the daily changes, with 1, 5 and 11 past changes.
 
 - **Validation (January to June 2016):** the models were almost equal, so we chose the simplest one.
-- **Test (July to December 2016):** all errors were more than twice as large, because hydropower changed suddenly several times from September to November. Naive was slightly worse than the other three models. We report this and do not change the final model after seeing the test.
+- **Test (July to December 2016):** all errors were more than twice as large, because hydropower changed suddenly several times from September to November. Naive had the highest errors of the four models we tested: up to 1.6 MW worse in MAE and up to 8.6 MW worse in RMSE. We report this and do not change the final model after seeing the test.
 - **Use:** the forecast is useful in steady periods. When hydropower changes suddenly, the operator also needs backup coal or imports: about 1 test prediction in 5 missed by more than 100 MW.
 
 ![Naive forecast and actual hydropower, test period](results/figures/05_naive_test.png)
@@ -85,15 +85,15 @@ The data ends on 31 December 2016, so we forecast 1 to 7 January 2017. The naive
 
 ## How to run
 1. `pip install -r requirements.txt`
-2. Get the raw data by following [data/README.md](data/README.md).
+2. The raw data is already in `data/raw/`, so no download is needed. Its source is described in [data/README.md](data/README.md).
 3. Open the notebooks from the `notebooks/project/` folder and run them in numerical order (04b after 04).
 
-Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b and the raw data for the test period. The notebooks were run with Python 3.14.
+Notebook 02 creates the data file that all later notebooks need. Notebooks 04 and 04b also read the results of notebook 03, and notebook 05 reads the results of 03, 04 and 04b and the raw data for the test period. The notebooks were run with Python 3.14. The app was also checked with Python 3.13.
 
 ## Streamlit app (optional)
 The app shows the saved results. It does not train any model. From the main project folder, run:
 
-`streamlit run app/Home.py`
+`python -m streamlit run app/Home.py`
 
 | File | Purpose |
 |---|---|
@@ -101,6 +101,7 @@ The app shows the saved results. It does not train any model. From the main proj
 | `app/pages/1_Data.py` | Plot of the data with the training, validation and test periods |
 | `app/pages/2_Model_comparison.py` | Errors of each model, and actual against forecast values in the test period |
 | `app/pages/3_Forecast.py` | Forecast for 1 to 7 January 2017 with its range |
+| `app/pages/4_About.py` | Purpose, data, method, team and reference |
 | `app/data_loader.py` | Reads the files in `data/` and `results/` for all pages |
 | `.streamlit/config.toml` | Colours of the app |
 
@@ -111,4 +112,4 @@ Chowdhury, A.F.M.K., Kern, J., Dang, T.D. and Galelli, S. (2020). PowNet: A Netw
 The setup, checklist, rubric, resource and presentation guides in `docs/`, and `results/README.md`, come from the lecturer's Project Scaffold v9.
 
 ## AI assistance
-Claude (Anthropic) was used to help understand the dataset, and check data quality.
+Claude (Anthropic) was used to help understand the dataset, check data quality, understand and correct the code, and improve the code, the Streamlit app and the documents.
